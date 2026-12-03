@@ -82,25 +82,39 @@ body {
 .brand {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 11px;
 }
 
-.brand-badge {
-  font-family: 'Zen Maru Gothic', sans-serif;
-  font-weight: 900;
-  font-size: 0.9rem;
-  color: #ffffff;
-  background: #d95d39;
-  padding: 4px 10px;
-  border-radius: 8px;
+.brand-mark {
+  display: block;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  box-shadow: 0 4px 12px rgba(217, 93, 57, 0.22);
+  flex-shrink: 0;
 }
 
-.brand h1 {
-  margin: 0;
+.brand-lockup {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.brand-eyebrow {
   font-family: 'Zen Maru Gothic', sans-serif;
-  font-size: 1.2rem;
+  font-size: 0.78rem;
   font-weight: 900;
-  letter-spacing: 0.02em;
+  color: #d95d39;
+  letter-spacing: 0.08em;
+}
+
+.brand-title {
+  margin: 1px 0 0;
+  font-family: 'Zen Maru Gothic', sans-serif;
+  font-size: 1.32rem;
+  font-weight: 900;
+  color: var(--text-main);
+  letter-spacing: 0.03em;
 }
 
 .period-chip {

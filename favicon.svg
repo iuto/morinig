@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="sunBg" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6A64D"/>
+      <stop offset="100%" stop-color="#D95D39"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="18" fill="url(#sunBg)"/>
+  <!-- 朝日 -->
+  <circle cx="32" cy="30" r="14" fill="#FFF4D6" fill-opacity="0.35"/>
+  <!-- 湯気 -->
+  <path d="M24 23C24 20.5 26 20 26 17.5C26 16 25 15 24 14" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M32 21C32 18.5 34 18 34 15.5C34 14 33 13 32 12" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M40 23C40 20.5 42 20 42 17.5C42 16 41 15 40 14" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- ご飯の山 -->
+  <path d="M18 35C18 28.5 24.2 25 32 25C39.8 25 46 28.5 46 35H18Z" fill="#FFFDF8"/>
+  <!-- お茶碗 -->
+  <path d="M14 34.5H50C50 43.2 43.2 49.5 32 49.5C20.8 49.5 14 43.2 14 34.5Z" fill="#FFFFFF"/>
+  <!-- お茶碗のライン -->
+  <path d="M18.5 40H45.5" stroke="#E8844A" stroke-width="2.2" stroke-linecap="round" stroke-opacity="0.55"/>
+  <!-- 高台 -->
+  <rect x="25" y="48.5" width="14" height="4" rx="2" fill="#FFFFFF"/>
+</svg>
