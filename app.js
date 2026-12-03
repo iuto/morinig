@@ -4,7 +4,6 @@
 
   const state = {
     manualDate: null,
-    activeFilter: 'all',
   };
 
   const els = {
@@ -13,7 +12,6 @@
     prevMenuBtn: document.getElementById('prev-menu-btn'),
     nextMenuBtn: document.getElementById('next-menu-btn'),
     autoMenuBtn: document.getElementById('auto-menu-btn'),
-    filterBar: document.getElementById('filter-bar'),
     calendarContainer: document.getElementById('calendar-container'),
   };
 
@@ -257,17 +255,6 @@
 
   function renderCalendar(autoResult) {
     const selectedDate = state.manualDate || (autoResult.menu ? autoResult.menu.date : null);
-
-    if (state.activeFilter !== 'all') {
-      const filtered = MENU_DATA.filter((m) => m.category === state.activeFilter);
-      els.calendarContainer.innerHTML = `
-        <div class="filtered-grid">
-          ${filtered.map((m) => renderDayCell(m, autoResult, selectedDate, true)).join('')}
-        </div>
-      `;
-      return;
-    }
-
     const weeks = buildWeeks();
     const targetMonth = parseDateKey(MENU_DATA[0].date).getMonth();
 
@@ -349,18 +336,6 @@
       state.manualDate = cell.dataset.date;
       renderAll();
       window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-
-    els.filterBar.addEventListener('click', (e) => {
-      const chip = e.target.closest('.filter-chip');
-      if (!chip) return;
-      state.activeFilter = chip.dataset.filter;
-      els.filterBar.querySelectorAll('.filter-chip').forEach((btn) => {
-        const active = btn === chip;
-        btn.classList.toggle('is-active', active);
-        btn.setAttribute('aria-selected', String(active));
-      });
-      renderAll();
     });
   }
 

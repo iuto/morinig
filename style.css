@@ -317,39 +317,6 @@ body {
   font-weight: 900;
 }
 
-.filter-bar {
-  display: flex;
-  gap: 6px;
-  overflow-x: auto;
-  padding-bottom: 2px;
-}
-
-.filter-chip {
-  appearance: none;
-  white-space: nowrap;
-  border: 1px solid var(--border);
-  background: var(--bg-card);
-  color: var(--text-sub);
-  font-family: inherit;
-  font-size: 0.8rem;
-  font-weight: 700;
-  padding: 6px 12px;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.filter-chip:hover {
-  background: #f0ece4;
-  color: var(--text-main);
-}
-
-.filter-chip.is-active {
-  background: #252a27;
-  border-color: #252a27;
-  color: #ffffff;
-}
-
 /* 曜日ヘッダー（PCのみ表示） */
 .weekday-header {
   display: grid;
@@ -496,13 +463,6 @@ body {
   font-size: 0.74rem;
   font-weight: 700;
   color: var(--text-muted);
-}
-
-/* 絞り込み時のグリッド */
-.filtered-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 10px;
 }
 
 /* モバイル最適化：カレンダーをスッキリした週別縦リストに */
