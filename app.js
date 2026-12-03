@@ -9,8 +9,6 @@
   const els = {
     periodLabel: document.getElementById('period-label'),
     heroCard: document.getElementById('hero-card'),
-    prevMenuBtn: document.getElementById('prev-menu-btn'),
-    nextMenuBtn: document.getElementById('next-menu-btn'),
     calendarContainer: document.getElementById('calendar-container'),
   };
 
@@ -101,86 +99,90 @@
     const isManual = Boolean(manualMenu);
     const displayMenu = isManual ? manualMenu : autoResult.menu;
 
+    const currentIndex = displayMenu
+      ? MENU_DATA.findIndex((m) => m.date === displayMenu.date)
+      : -1;
+    const prevDisabled = currentIndex === -1 ? MENU_DATA.length === 0 : currentIndex <= 0;
+    const nextDisabled = currentIndex === -1 ? true : currentIndex >= MENU_DATA.length - 1;
+
     if (!displayMenu) {
       els.heroCard.className = 'hero-card theme-closed';
       els.heroCard.innerHTML = `
         <div class="closed-state">
-          <div style="font-size: 2.2rem" aria-hidden="true">🌅</div>
           <h2>${MENU_META.periodLabel}の提供は終了しました</h2>
-          <p>下のメニュー表から過去の内容を確認できます。</p>
+          <button type="button" class="nav-btn" data-action="prev" ${prevDisabled ? 'disabled' : ''}>
+            ‹ 前の日を見る
+          </button>
         </div>
       `;
-    } else {
-      const cat = MENU_CATEGORIES[displayMenu.category];
-      const { month, day, weekday } = formatJpDate(displayMenu.date);
+      return;
+    }
 
-      let badgeText = autoResult.badgeText;
-      let subNote = autoResult.subNote;
-      const isDifferentFromAuto =
-        isManual && (!autoResult.menu || displayMenu.date !== autoResult.menu.date);
+    const cat = MENU_CATEGORIES[displayMenu.category];
+    const { month, day, weekday } = formatJpDate(displayMenu.date);
 
-      if (isDifferentFromAuto) {
-        const diff = diffDays(autoResult.todayKey, displayMenu.date);
-        if (diff < 0) {
-          badgeText = `${Math.abs(diff)}日前`;
-        } else if (diff === 0) {
-          badgeText = '本日';
-        } else if (diff === 1) {
-          badgeText = '明日';
-        } else {
-          badgeText = `${diff}日後`;
-        }
-        subNote = '';
+    let badgeText = autoResult.badgeText;
+    let subNote = autoResult.subNote;
+    const isDifferentFromAuto =
+      isManual && (!autoResult.menu || displayMenu.date !== autoResult.menu.date);
+
+    if (isDifferentFromAuto) {
+      const diff = diffDays(autoResult.todayKey, displayMenu.date);
+      if (diff < 0) {
+        badgeText = `${Math.abs(diff)}日前`;
+      } else if (diff === 0) {
+        badgeText = '本日';
+      } else if (diff === 1) {
+        badgeText = '明日';
+      } else {
+        badgeText = `${diff}日後`;
       }
-
-      const rightControlHtml = isDifferentFromAuto
-        ? '<button type="button" class="hero-back-btn" id="hero-back-btn">戻る</button>'
-        : subNote
-        ? `<span class="hero-sub-note">${subNote}</span>`
-        : '';
-
-      els.heroCard.className = `hero-card ${cat.theme}`;
-      els.heroCard.innerHTML = `
-        <div class="hero-header">
-          <div class="hero-kicker-row">
-            <span class="status-badge">${badgeText}</span>
-            ${rightControlHtml}
-          </div>
-          <h2 class="hero-date">
-            ${month}月${day}日<span class="hero-weekday">（${weekday}）</span>
-          </h2>
-        </div>
-        <div class="hero-body">
-          <ul class="menu-list">
-            ${displayMenu.items
-              .map(
-                (item) => `
-                <li class="menu-list-item">
-                  <span class="menu-dot" aria-hidden="true"></span>
-                  <span>${item}</span>
-                </li>
-              `
-              )
-              .join('')}
-          </ul>
-          <div class="hero-meta-footer">
-            <span class="calorie-text">${displayMenu.calories}</span>
-          </div>
-        </div>
-      `;
+      subNote = '';
     }
 
-    const currentIndex = displayMenu
-      ? MENU_DATA.findIndex((m) => m.date === displayMenu.date)
-      : -1;
+    const rightControlHtml = isDifferentFromAuto
+      ? '<button type="button" class="hero-back-btn" data-action="back">戻る</button>'
+      : subNote
+      ? `<span class="hero-sub-note">${subNote}</span>`
+      : '';
 
-    if (currentIndex === -1) {
-      els.prevMenuBtn.disabled = MENU_DATA.length === 0;
-      els.nextMenuBtn.disabled = true;
-    } else {
-      els.prevMenuBtn.disabled = currentIndex <= 0;
-      els.nextMenuBtn.disabled = currentIndex >= MENU_DATA.length - 1;
-    }
+    els.heroCard.className = `hero-card ${cat.theme}`;
+    els.heroCard.innerHTML = `
+      <div class="hero-left">
+        <div class="hero-kicker-row">
+          <span class="status-badge">${badgeText}</span>
+          ${rightControlHtml}
+        </div>
+        <h2 class="hero-date">
+          ${month}月${day}日<span class="hero-weekday">（${weekday}）</span>
+        </h2>
+        <div class="hero-controls">
+          <button type="button" class="nav-btn" data-action="prev" ${prevDisabled ? 'disabled' : ''}>
+            <span aria-hidden="true">‹</span> 前の日
+          </button>
+          <button type="button" class="nav-btn" data-action="next" ${nextDisabled ? 'disabled' : ''}>
+            次の日 <span aria-hidden="true">›</span>
+          </button>
+        </div>
+      </div>
+      <div class="hero-right">
+        <ul class="menu-list">
+          ${displayMenu.items
+            .map(
+              (item) => `
+              <li class="menu-list-item">
+                <span class="menu-dot" aria-hidden="true"></span>
+                <span>${item}</span>
+              </li>
+            `
+            )
+            .join('')}
+        </ul>
+        <div class="hero-cal-row">
+          <span class="calorie-text">${displayMenu.calories}</span>
+        </div>
+      </div>
+    `;
   }
 
   function renderDayCell(menu, autoResult) {
@@ -287,7 +289,7 @@
       })
       .join('');
 
-    els.calendarContainer.innerHTML = headerHtml + weeksHtml;
+    els.calendarContainer.innerHTML = `${headerHtml}<div class="weeks-grid">${weeksHtml}</div>`;
   }
 
   function renderAll() {
@@ -317,12 +319,16 @@
   }
 
   function bindEvents() {
-    els.prevMenuBtn.addEventListener('click', () => stepMenu(-1));
-    els.nextMenuBtn.addEventListener('click', () => stepMenu(1));
     els.heroCard.addEventListener('click', (e) => {
-      if (!e.target.closest('#hero-back-btn')) return;
-      state.manualDate = null;
-      renderAll();
+      const btn = e.target.closest('[data-action]');
+      if (!btn || btn.disabled) return;
+      const action = btn.dataset.action;
+      if (action === 'prev') stepMenu(-1);
+      else if (action === 'next') stepMenu(1);
+      else if (action === 'back') {
+        state.manualDate = null;
+        renderAll();
+      }
     });
   }
 

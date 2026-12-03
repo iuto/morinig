@@ -5,15 +5,13 @@
   --text-sub: #5c635f;
   --text-muted: #8b938f;
   --border: #e6e1d6;
-  --shadow-card: 0 8px 24px rgba(28, 32, 30, 0.06);
-  --shadow-sm: 0 2px 6px rgba(28, 32, 30, 0.04);
+  --shadow-card: 0 6px 20px rgba(28, 32, 30, 0.06);
 
   --accent: #2c7a57;
   --accent-bg: #eef7f1;
   --accent-border: #c5e2d0;
 }
 
-/* カテゴリカラー（くっきり見やすく） */
 .theme-japanese {
   --accent: #25704e;
   --accent-bg: #edf7f1;
@@ -50,47 +48,46 @@
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
 body {
   margin: 0;
   font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
   color: var(--text-main);
   background: var(--bg-page);
-  min-height: 100vh;
-  line-height: 1.5;
+  min-height: 100dvh;
+  line-height: 1.45;
   -webkit-font-smoothing: antialiased;
 }
 
 .app-shell {
-  max-width: 1020px;
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 18px 16px 48px;
+  padding: 12px 18px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
-/* ミニマルヘッダー */
+/* ヘッダー */
 .site-header {
-  margin: 0 0 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  flex-shrink: 0;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 9px;
 }
 
 .brand-mark {
   display: block;
-  width: 44px;
-  height: 44px;
-  border-radius: 13px;
-  box-shadow: 0 4px 12px rgba(217, 93, 57, 0.22);
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(217, 93, 57, 0.22);
   flex-shrink: 0;
 }
 
@@ -102,7 +99,7 @@ body {
 
 .brand-eyebrow {
   font-family: 'Zen Maru Gothic', sans-serif;
-  font-size: 0.78rem;
+  font-size: 0.7rem;
   font-weight: 900;
   color: #d95d39;
   letter-spacing: 0.08em;
@@ -111,7 +108,7 @@ body {
 .brand-title {
   margin: 1px 0 0;
   font-family: 'Zen Maru Gothic', sans-serif;
-  font-size: 1.32rem;
+  font-size: 1.15rem;
   font-weight: 900;
   color: var(--text-main);
   letter-spacing: 0.03em;
@@ -123,23 +120,37 @@ body {
   color: var(--text-sub);
 }
 
-/* ヒーローカード（カレンダーと同じ幅で揃える） */
+.main-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+  min-height: 0;
+}
+
+/* ヒーローカード（横長2カラムで縦幅をコンパクトに） */
 .hero-section {
-  margin: 0 0 40px;
+  flex-shrink: 0;
 }
 
 .hero-card {
   background: var(--bg-card);
-  border-radius: 20px;
+  border-radius: 16px;
   border: 1.5px solid var(--accent-border);
   box-shadow: var(--shadow-card);
   overflow: hidden;
+  display: grid;
+  grid-template-columns: 260px 1fr;
 }
 
-.hero-header {
+.hero-left {
   background: var(--accent-bg);
-  border-bottom: 1px solid var(--accent-border);
-  padding: 20px 24px 18px;
+  border-right: 1px solid var(--accent-border);
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
 }
 
 .hero-kicker-row {
@@ -147,23 +158,22 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 6px;
 }
 
 .status-badge {
   display: inline-flex;
   align-items: center;
-  font-size: 0.8rem;
+  font-size: 0.74rem;
   font-weight: 800;
   color: #ffffff;
   background: var(--accent);
-  padding: 4px 11px;
+  padding: 3px 10px;
   border-radius: 999px;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
 }
 
 .hero-sub-note {
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 700;
   color: var(--accent);
 }
@@ -174,9 +184,9 @@ body {
   background: #ffffff;
   color: var(--accent);
   font-family: inherit;
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 800;
-  padding: 4px 12px;
+  padding: 2px 10px;
   border-radius: 999px;
   cursor: pointer;
   transition: background 0.15s ease, color 0.15s ease;
@@ -191,20 +201,53 @@ body {
 .hero-date {
   margin: 0;
   font-family: 'Zen Maru Gothic', sans-serif;
-  font-size: clamp(1.7rem, 5.5vw, 2.2rem);
+  font-size: 1.65rem;
   font-weight: 900;
-  line-height: 1.2;
+  line-height: 1.15;
   color: var(--text-main);
 }
 
 .hero-weekday {
   color: var(--accent);
-  font-size: 0.82em;
+  font-size: 0.8em;
   margin-left: 2px;
 }
 
-.hero-body {
-  padding: 22px 24px 20px;
+.hero-controls {
+  display: flex;
+  gap: 6px;
+}
+
+.nav-btn {
+  appearance: none;
+  flex: 1;
+  border: 1px solid var(--accent-border);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 5px 8px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.15s ease, opacity 0.15s ease;
+}
+
+.nav-btn:hover:not(:disabled) {
+  background: #ffffff;
+}
+
+.nav-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.hero-right {
+  padding: 14px 20px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
 }
 
 .menu-list {
@@ -213,122 +256,106 @@ body {
   padding: 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 4px 32px;
+  gap: 4px 28px;
 }
 
 .menu-list-item {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 10px 4px;
+  gap: 10px;
+  padding: 5px 2px;
   border-bottom: 1px solid #f0ece4;
-  font-size: 1.05rem;
+  font-size: 0.98rem;
   font-weight: 700;
   color: var(--text-main);
 }
 
 .menu-dot {
   flex-shrink: 0;
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: var(--accent);
 }
 
-.hero-meta-footer {
-  margin-top: 14px;
-  padding-top: 12px;
-  border-top: 1px solid var(--border);
+.hero-cal-row {
   display: flex;
-  align-items: center;
   justify-content: flex-end;
 }
 
 .calorie-text {
-  font-size: 0.9rem;
+  font-size: 0.82rem;
   font-weight: 700;
   color: var(--text-sub);
   font-variant-numeric: tabular-nums;
 }
 
 .closed-state {
-  padding: 40px 24px;
-  text-align: center;
-}
-
-.closed-state h2 {
-  margin: 8px 0 6px;
-  font-family: 'Zen Maru Gothic', sans-serif;
-  font-size: 1.35rem;
-}
-
-.closed-state p {
-  margin: 0;
-  color: var(--text-sub);
-  font-size: 0.9rem;
-}
-
-/* 前後移動ボタン */
-.hero-nav {
-  margin-top: 12px;
+  grid-column: 1 / -1;
+  padding: 20px 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 16px;
 }
 
-.nav-btn {
-  appearance: none;
-  border: 1px solid var(--border);
-  background: var(--bg-card);
-  color: var(--text-main);
-  font-family: inherit;
-  font-size: 0.88rem;
-  font-weight: 700;
-  padding: 9px 16px;
-  border-radius: 12px;
-  cursor: pointer;
-  box-shadow: var(--shadow-sm);
-  transition: background 0.15s ease, opacity 0.15s ease;
+.closed-state h2 {
+  margin: 0;
+  font-family: 'Zen Maru Gothic', sans-serif;
+  font-size: 1.15rem;
 }
 
-.nav-btn:hover:not(:disabled) {
-  background: #f2eee7;
+.closed-state .nav-btn {
+  flex: none;
+  padding: 7px 14px;
 }
 
-.nav-btn:disabled {
-  opacity: 0.35;
-  cursor: not-allowed;
-}
-
-/* 12月のメニュー表（週別カレンダー） */
+/* カレンダー（残り高さを4週で均等分割） */
 .calendar-section {
-  margin-top: 8px;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
 }
 
-/* 曜日ヘッダー（PCのみ表示） */
+.calendar-container {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
 .weekday-header {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: 10px;
-  margin-bottom: 8px;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
 .weekday-cell {
   text-align: center;
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   font-weight: 800;
   color: var(--text-sub);
-  padding: 6px 0;
+  padding: 4px 0;
   background: #ede9e0;
-  border-radius: 8px;
+  border-radius: 7px;
+}
+
+.weeks-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  gap: 7px;
 }
 
 .week-row {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: 10px;
-  margin-bottom: 10px;
+  gap: 8px;
+  min-height: 0;
 }
 
 .week-label-mobile {
@@ -339,34 +366,35 @@ body {
   width: 100%;
   background: var(--bg-card);
   border: 1.5px solid var(--border);
-  border-top: 4px solid var(--accent);
-  border-radius: 12px;
-  padding: 12px;
+  border-top: 3.5px solid var(--accent);
+  border-radius: 10px;
+  padding: 7px 10px 6px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 4px;
+  min-height: 0;
 }
 
 .cal-cell.is-target {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-bg);
+  box-shadow: 0 0 0 2.5px var(--accent-bg);
 }
 
 .cal-cell.is-past {
-  opacity: 0.52;
+  opacity: 0.5;
   background: #faf9f6;
 }
 
 .cal-cell-empty {
   background: #f1eee8;
   border: 1px dashed #dcd6ca;
-  border-radius: 12px;
-  padding: 12px;
+  border-radius: 10px;
+  padding: 7px 10px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   color: var(--text-muted);
-  font-size: 0.78rem;
+  font-size: 0.74rem;
 }
 
 .cal-empty-label {
@@ -380,13 +408,15 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 4px;
+  flex-shrink: 0;
 }
 
 .cal-date {
   font-family: 'Zen Maru Gothic', sans-serif;
-  font-size: 0.96rem;
+  font-size: 0.86rem;
   font-weight: 900;
   color: var(--text-main);
+  line-height: 1.1;
 }
 
 .cal-day-mobile {
@@ -396,11 +426,11 @@ body {
 }
 
 .cal-badge {
-  font-size: 0.68rem;
+  font-size: 0.64rem;
   font-weight: 800;
   color: #ffffff;
   background: var(--accent);
-  padding: 2px 7px;
+  padding: 1.5px 6px;
   border-radius: 999px;
 }
 
@@ -410,57 +440,70 @@ body {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  font-size: 0.82rem;
+  gap: 1px;
+  font-size: 0.75rem;
   font-weight: 600;
   color: var(--text-main);
-  line-height: 1.45;
+  line-height: 1.32;
 }
 
 .cal-dishes li {
   display: flex;
   align-items: baseline;
-  gap: 5px;
+  gap: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .cal-dishes li::before {
   content: '・';
   color: var(--accent);
   font-weight: 900;
+  flex-shrink: 0;
 }
 
 .cal-foot {
   margin-top: auto;
-  padding-top: 6px;
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  font-size: 0.74rem;
+  font-size: 0.68rem;
   font-weight: 700;
   color: var(--text-muted);
+  line-height: 1;
 }
 
-/* モバイル最適化：カレンダーをスッキリした週別縦リストに */
+/* PC画面（高さが十分ある場合）は100dvhで完全ノンスクロール */
+@media (min-width: 761px) and (min-height: 700px) {
+  .app-shell {
+    height: 100dvh;
+    overflow: hidden;
+  }
+}
+
+/* モバイル最適化 */
 @media (max-width: 760px) {
   .app-shell {
-    padding: 14px 12px 40px;
+    padding: 12px 12px 28px;
   }
 
-  .hero-header {
-    padding: 16px 18px 14px;
+  .hero-card {
+    grid-template-columns: 1fr;
   }
 
-  .hero-body {
-    padding: 18px 18px 16px;
+  .hero-left {
+    border-right: none;
+    border-bottom: 1px solid var(--accent-border);
+    padding: 14px 16px;
+  }
+
+  .hero-right {
+    padding: 14px 16px 12px;
   }
 
   .menu-list {
     grid-template-columns: 1fr;
-  }
-
-  .menu-list-item {
-    font-size: 1rem;
-    padding: 9px 2px;
   }
 
   .menu-list-item:last-child {
@@ -471,12 +514,18 @@ body {
     display: none;
   }
 
+  .weeks-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
   .week-label-mobile {
     display: block;
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     font-weight: 800;
     color: var(--text-muted);
-    margin: 14px 0 6px 2px;
+    margin: 8px 0 2px 2px;
   }
 
   .week-row {
@@ -487,8 +536,8 @@ body {
   .cal-cell {
     border-top: 1.5px solid var(--border);
     border-left: 4px solid var(--accent);
-    padding: 12px 14px;
-    gap: 4px;
+    padding: 10px 12px;
+    gap: 5px;
   }
 
   .cal-cell.is-target {
@@ -503,7 +552,12 @@ body {
     display: inline;
   }
 
-  .cal-foot {
-    padding-top: 4px;
+  .cal-dishes {
+    font-size: 0.82rem;
+    line-height: 1.45;
+  }
+
+  .cal-dishes li {
+    white-space: normal;
   }
 }
