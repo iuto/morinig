@@ -72,8 +72,7 @@ body {
 
 /* ミニマルヘッダー */
 .site-header {
-  max-width: 580px;
-  margin: 0 auto 16px;
+  margin: 0 0 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -110,10 +109,9 @@ body {
   color: var(--text-sub);
 }
 
-/* ヒーローカード（視線が迷わない縦1列レイアウト） */
+/* ヒーローカード（カレンダーと同じ幅で揃える） */
 .hero-section {
-  max-width: 580px;
-  margin: 0 auto 44px;
+  margin: 0 0 40px;
 }
 
 .hero-card {
