@@ -222,26 +222,12 @@ body {
 }
 
 .hero-meta-footer {
-  margin-top: 16px;
-  padding-top: 14px;
+  margin-top: 14px;
+  padding-top: 12px;
   border-top: 1px solid var(--border);
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.category-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.86rem;
-  font-weight: 800;
-  color: var(--accent);
-  background: var(--accent-bg);
-  padding: 5px 12px;
-  border-radius: 999px;
+  justify-content: flex-end;
 }
 
 .calorie-text {
@@ -464,7 +450,7 @@ body {
   padding-top: 6px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   font-size: 0.74rem;
   font-weight: 700;
   color: var(--text-muted);

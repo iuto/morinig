@@ -164,9 +164,6 @@
               .join('')}
           </ul>
           <div class="hero-meta-footer">
-            <span class="category-tag">
-              <span aria-hidden="true">${cat.emoji}</span>${cat.label}
-            </span>
             <span class="calorie-text">${displayMenu.calories}</span>
           </div>
         </div>
@@ -216,7 +213,6 @@
           ${menu.items.map((item) => `<li>${item}</li>`).join('')}
         </ul>
         <div class="cal-foot">
-          <span>${cat.emoji} ${cat.label}</span>
           <span>${menu.calories}</span>
         </div>
       </button>
