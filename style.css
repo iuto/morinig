@@ -306,22 +306,6 @@ body {
   margin-top: 8px;
 }
 
-.section-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-bottom: 14px;
-}
-
-.section-head h2 {
-  margin: 0;
-  font-family: 'Zen Maru Gothic', sans-serif;
-  font-size: 1.15rem;
-  font-weight: 900;
-}
-
 /* 曜日ヘッダー（PCのみ表示） */
 .weekday-header {
   display: grid;
