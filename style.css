@@ -336,28 +336,18 @@ body {
 }
 
 .cal-cell {
-  appearance: none;
-  text-align: left;
-  font-family: inherit;
   width: 100%;
   background: var(--bg-card);
   border: 1.5px solid var(--border);
   border-top: 4px solid var(--accent);
   border-radius: 12px;
   padding: 12px;
-  cursor: pointer;
   display: flex;
   flex-direction: column;
   gap: 8px;
-  transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
 }
 
-.cal-cell:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-card);
-}
-
-.cal-cell.is-selected {
+.cal-cell.is-target {
   border-color: var(--accent);
   box-shadow: 0 0 0 3px var(--accent-bg);
 }
@@ -365,10 +355,6 @@ body {
 .cal-cell.is-past {
   opacity: 0.52;
   background: #faf9f6;
-}
-
-.cal-cell.is-past:hover {
-  opacity: 0.9;
 }
 
 .cal-cell-empty {
@@ -505,7 +491,7 @@ body {
     gap: 4px;
   }
 
-  .cal-cell.is-selected {
+  .cal-cell.is-target {
     border-color: var(--accent);
   }
 

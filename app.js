@@ -183,15 +183,14 @@
     }
   }
 
-  function renderDayCell(menu, autoResult, selectedDate, showWeekdayAlways = false) {
+  function renderDayCell(menu, autoResult) {
     const cat = MENU_CATEGORIES[menu.category];
     const { month, day, weekday } = formatJpDate(menu.date);
     const isAutoTarget = autoResult.menu && menu.date === autoResult.menu.date;
-    const isSelected = selectedDate === menu.date;
     const isPast = menu.date < autoResult.searchStartKey;
 
     const classes = ['cal-cell', cat.theme];
-    if (isSelected) classes.push('is-selected');
+    if (isAutoTarget) classes.push('is-target');
     if (isPast) classes.push('is-past');
 
     const autoBadge =
@@ -202,10 +201,10 @@
         : '';
 
     return `
-      <button type="button" class="${classes.join(' ')}" data-date="${menu.date}">
+      <div class="${classes.join(' ')}">
         <div class="cal-top">
           <span class="cal-date">
-            ${month}/${day}<span class="${showWeekdayAlways ? '' : 'cal-day-mobile'}">（${weekday}）</span>
+            ${month}/${day}<span class="cal-day-mobile">（${weekday}）</span>
           </span>
           ${autoBadge ? `<span class="cal-badge">${autoBadge}</span>` : ''}
         </div>
@@ -215,7 +214,7 @@
         <div class="cal-foot">
           <span>${menu.calories}</span>
         </div>
-      </button>
+      </div>
     `;
   }
 
@@ -250,7 +249,6 @@
   }
 
   function renderCalendar(autoResult) {
-    const selectedDate = state.manualDate || (autoResult.menu ? autoResult.menu.date : null);
     const weeks = buildWeeks();
     const targetMonth = parseDateKey(MENU_DATA[0].date).getMonth();
 
@@ -269,7 +267,7 @@
         const cellsHtml = days
           .map(({ dateObj, menu }) => {
             if (menu) {
-              return renderDayCell(menu, autoResult, selectedDate, false);
+              return renderDayCell(menu, autoResult);
             }
             const isTargetMonth = dateObj.getMonth() === targetMonth;
             return `
@@ -325,14 +323,6 @@
       if (!e.target.closest('#hero-back-btn')) return;
       state.manualDate = null;
       renderAll();
-    });
-
-    els.calendarContainer.addEventListener('click', (e) => {
-      const cell = e.target.closest('.cal-cell');
-      if (!cell) return;
-      state.manualDate = cell.dataset.date;
-      renderAll();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   }
 
