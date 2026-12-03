@@ -3,25 +3,18 @@
   const MON_TO_FRI = ['月', '火', '水', '木', '金'];
 
   const state = {
-    simulatedNow: null,
     manualDate: null,
     activeFilter: 'all',
   };
 
   const els = {
     periodLabel: document.getElementById('period-label'),
-    simIndicator: document.getElementById('sim-indicator'),
-    simToggleBtn: document.getElementById('sim-toggle-btn'),
-    simPanel: document.getElementById('sim-panel'),
-    simDatetime: document.getElementById('sim-datetime'),
-    simResetBtn: document.getElementById('sim-reset-btn'),
     heroCard: document.getElementById('hero-card'),
     prevMenuBtn: document.getElementById('prev-menu-btn'),
     nextMenuBtn: document.getElementById('next-menu-btn'),
     autoMenuBtn: document.getElementById('auto-menu-btn'),
     filterBar: document.getElementById('filter-bar'),
     calendarContainer: document.getElementById('calendar-container'),
-    footerNotice: document.getElementById('footer-notice'),
   };
 
   function pad2(n) {
@@ -56,14 +49,6 @@
       day: d.getDate(),
       weekday: WEEKDAYS[d.getDay()],
     };
-  }
-
-  function formatDatetimeLocal(date) {
-    return `${date.getFullYear()}-${pad2(date.getMonth() + 1)}-${pad2(date.getDate())}T${pad2(date.getHours())}:${pad2(date.getMinutes())}`;
-  }
-
-  function getNow() {
-    return state.simulatedNow ? new Date(state.simulatedNow.getTime()) : new Date();
   }
 
   /**
@@ -109,20 +94,6 @@
       badgeText,
       subNote,
     };
-  }
-
-  function renderSimIndicator(now) {
-    if (!state.simulatedNow) {
-      els.simIndicator.hidden = true;
-      return;
-    }
-    const m = now.getMonth() + 1;
-    const d = now.getDate();
-    const w = WEEKDAYS[now.getDay()];
-    const hh = pad2(now.getHours());
-    const mm = pad2(now.getMinutes());
-    els.simIndicator.textContent = `テスト ${m}/${d}(${w}) ${hh}:${mm}`;
-    els.simIndicator.hidden = false;
   }
 
   function renderHero(autoResult) {
@@ -200,7 +171,6 @@
       `;
     }
 
-    // ナビボタン状態
     const currentIndex = displayMenu
       ? MENU_DATA.findIndex((m) => m.date === displayMenu.date)
       : -1;
@@ -261,11 +231,9 @@
     const first = parseDateKey(MENU_DATA[0].date);
     const last = parseDateKey(MENU_DATA[MENU_DATA.length - 1].date);
 
-    // 最初の日の週の月曜日
     const startOffset = (first.getDay() + 6) % 7;
     const startMon = addDays(first, -startOffset);
 
-    // 最後の日の週の金曜日
     const endOffset = (5 - last.getDay() + 7) % 7;
     const endFri = addDays(last, endOffset);
 
@@ -291,7 +259,6 @@
   function renderCalendar(autoResult) {
     const selectedDate = state.manualDate || (autoResult.menu ? autoResult.menu.date : null);
 
-    // ジャンル絞り込み時は該当カードのみ表示
     if (state.activeFilter !== 'all') {
       const filtered = MENU_DATA.filter((m) => m.category === state.activeFilter);
       els.calendarContainer.innerHTML = `
@@ -318,7 +285,7 @@
         const weekLabel = `第${wIdx + 1}週（${firstInMonth.dateObj.getMonth() + 1}/${firstInMonth.dateObj.getDate()}〜${lastInMonth.dateObj.getMonth() + 1}/${lastInMonth.dateObj.getDate()}）`;
 
         const cellsHtml = days
-          .map(({ dateKey, dateObj, menu }) => {
+          .map(({ dateObj, menu }) => {
             if (menu) {
               return renderDayCell(menu, autoResult, selectedDate, false);
             }
@@ -344,16 +311,13 @@
   }
 
   function renderAll() {
-    const now = getNow();
-    const autoResult = resolveAutoMenu(now);
-    renderSimIndicator(now);
+    const autoResult = resolveAutoMenu(new Date());
     renderHero(autoResult);
     renderCalendar(autoResult);
   }
 
   function stepMenu(delta) {
-    const now = getNow();
-    const autoResult = resolveAutoMenu(now);
+    const autoResult = resolveAutoMenu(new Date());
     const currentKey = state.manualDate || (autoResult.menu ? autoResult.menu.date : null);
 
     if (!currentKey) {
@@ -399,51 +363,15 @@
       });
       renderAll();
     });
-
-    els.simToggleBtn.addEventListener('click', () => {
-      const isHidden = els.simPanel.hidden;
-      els.simPanel.hidden = !isHidden;
-      els.simToggleBtn.setAttribute('aria-expanded', String(isHidden));
-      if (isHidden) {
-        els.simDatetime.value = formatDatetimeLocal(getNow());
-      }
-    });
-
-    els.simDatetime.addEventListener('change', (e) => {
-      if (!e.target.value) return;
-      state.simulatedNow = new Date(e.target.value);
-      state.manualDate = null;
-      renderAll();
-    });
-
-    els.simPanel.addEventListener('click', (e) => {
-      const presetBtn = e.target.closest('[data-preset]');
-      if (!presetBtn) return;
-      const val = presetBtn.dataset.preset;
-      state.simulatedNow = new Date(val);
-      state.manualDate = null;
-      els.simDatetime.value = val;
-      renderAll();
-    });
-
-    els.simResetBtn.addEventListener('click', () => {
-      state.simulatedNow = null;
-      state.manualDate = null;
-      els.simDatetime.value = formatDatetimeLocal(new Date());
-      renderAll();
-    });
   }
 
   function init() {
     els.periodLabel.textContent = MENU_META.periodLabel;
-    els.footerNotice.textContent = MENU_META.notice;
     bindEvents();
     renderAll();
 
     setInterval(() => {
-      if (!state.simulatedNow) {
-        renderAll();
-      }
+      renderAll();
     }, 15000);
   }
 

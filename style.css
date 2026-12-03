@@ -104,26 +104,10 @@ body {
   letter-spacing: 0.02em;
 }
 
-.header-right {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
 .period-chip {
   font-size: 0.82rem;
   font-weight: 700;
   color: var(--text-sub);
-}
-
-.sim-indicator {
-  font-size: 0.72rem;
-  font-weight: 800;
-  color: #8f5008;
-  background: #ffefc7;
-  border: 1px solid #e6c06c;
-  padding: 2px 8px;
-  border-radius: 999px;
 }
 
 /* ヒーローカード（視線が迷わない縦1列レイアウト） */
@@ -521,101 +505,6 @@ body {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 10px;
-}
-
-/* フッター */
-.site-footer {
-  margin-top: 44px;
-  padding-top: 20px;
-  border-top: 1px solid var(--border);
-  text-align: center;
-  color: var(--text-sub);
-  font-size: 0.8rem;
-}
-
-.footer-rule {
-  margin: 0 0 4px;
-  font-weight: 700;
-}
-
-.footer-notice {
-  margin: 0;
-  color: var(--text-muted);
-  font-size: 0.76rem;
-}
-
-.sim-footer-wrap {
-  margin-top: 14px;
-}
-
-.sim-link-btn {
-  appearance: none;
-  border: none;
-  background: none;
-  color: var(--text-muted);
-  font-family: inherit;
-  font-size: 0.76rem;
-  text-decoration: underline;
-  cursor: pointer;
-  padding: 4px 8px;
-}
-
-.sim-link-btn:hover {
-  color: var(--text-main);
-}
-
-.sim-panel {
-  max-width: 580px;
-  margin: 12px auto 0;
-  padding: 14px;
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  text-align: left;
-}
-
-.sim-controls {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.sim-input {
-  max-width: 240px;
-  font-family: inherit;
-  font-size: 0.86rem;
-  padding: 6px 10px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-}
-
-.sim-presets {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.preset-btn {
-  appearance: none;
-  border: 1px solid var(--border);
-  background: #f7f5f0;
-  color: var(--text-main);
-  font-family: inherit;
-  font-size: 0.76rem;
-  font-weight: 600;
-  padding: 5px 9px;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-.preset-btn:hover {
-  background: #ece7dd;
-}
-
-.preset-reset {
-  background: #252a27;
-  color: #ffffff;
-  border-color: #252a27;
 }
 
 /* モバイル最適化：カレンダーをスッキリした週別縦リストに */

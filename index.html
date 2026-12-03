@@ -14,24 +14,17 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- ミニマルなヘッダー -->
     <header class="site-header">
       <div class="brand">
         <span class="brand-badge">100円</span>
         <h1>朝食メニュー</h1>
       </div>
-      <div class="header-right">
-        <span class="period-chip" id="period-label">2026年12月</span>
-        <span class="sim-indicator" id="sim-indicator" hidden>テスト日時中</span>
-      </div>
+      <span class="period-chip" id="period-label">2026年12月</span>
     </header>
 
     <main>
-      <!-- 1画面目に収まるメインカード -->
       <section class="hero-section" aria-label="注目メニュー">
-        <article id="hero-card" class="hero-card">
-          <!-- JSで描画 -->
-        </article>
+        <article id="hero-card" class="hero-card"></article>
 
         <nav class="hero-nav" aria-label="メニュー日付移動">
           <button type="button" class="nav-btn" id="prev-menu-btn">
@@ -46,7 +39,6 @@
         </nav>
       </section>
 
-      <!-- 週別カレンダー / スケジュール -->
       <section class="calendar-section" aria-label="12月のスケジュール">
         <div class="section-head">
           <h2>12月のメニュー表</h2>
@@ -59,43 +51,9 @@
           </div>
         </div>
 
-        <div id="calendar-container" class="calendar-container">
-          <!-- JSで週別カレンダーを描画 -->
-        </div>
+        <div id="calendar-container" class="calendar-container"></div>
       </section>
     </main>
-
-    <!-- フッター（注意事項 + 控えめな日時テスト） -->
-    <footer class="site-footer">
-      <p class="footer-rule">毎日 9:00 に翌営業日のメニューへ自動切り替え（土日・休業日はスキップ）</p>
-      <p class="footer-notice" id="footer-notice"></p>
-
-      <div class="sim-footer-wrap">
-        <button
-          type="button"
-          class="sim-link-btn"
-          id="sim-toggle-btn"
-          aria-expanded="false"
-          aria-controls="sim-panel"
-        >
-          日時を変えて切り替えを確認する
-        </button>
-
-        <div class="sim-panel" id="sim-panel" hidden>
-          <div class="sim-controls">
-            <input type="datetime-local" id="sim-datetime" class="sim-input" />
-            <div class="sim-presets">
-              <button type="button" class="preset-btn" data-preset="2026-12-03T08:30">12/3 8:30 (9時前)</button>
-              <button type="button" class="preset-btn" data-preset="2026-12-03T09:05">12/3 9:05 (9時以降)</button>
-              <button type="button" class="preset-btn" data-preset="2026-12-04T09:30">12/4 金 9:30 (週末挟む)</button>
-              <button type="button" class="preset-btn" data-preset="2026-12-05T08:00">12/5 土 8:00 (休日)</button>
-              <button type="button" class="preset-btn" data-preset="2026-12-23T09:10">12/23 9:10 (終了後)</button>
-              <button type="button" class="preset-btn preset-reset" id="sim-reset-btn">現在時刻に戻す</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </footer>
   </div>
 
   <script src="menus.js"></script>
