@@ -154,6 +154,26 @@ body {
   color: var(--accent);
 }
 
+.hero-back-btn {
+  appearance: none;
+  border: 1px solid var(--accent-border);
+  background: #ffffff;
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.hero-back-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
 .hero-date {
   margin: 0;
   font-family: 'Zen Maru Gothic', sans-serif;
@@ -279,16 +299,6 @@ body {
 .nav-btn:disabled {
   opacity: 0.35;
   cursor: not-allowed;
-}
-
-.nav-btn-auto {
-  background: #252a27;
-  color: #ffffff;
-  border-color: #252a27;
-}
-
-.nav-btn-auto:hover {
-  background: #141715 !important;
 }
 
 /* 12月のメニュー表（週別カレンダー） */

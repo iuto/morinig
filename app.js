@@ -11,7 +11,6 @@
     heroCard: document.getElementById('hero-card'),
     prevMenuBtn: document.getElementById('prev-menu-btn'),
     nextMenuBtn: document.getElementById('next-menu-btn'),
-    autoMenuBtn: document.getElementById('auto-menu-btn'),
     calendarContainer: document.getElementById('calendar-container'),
   };
 
@@ -117,30 +116,35 @@
 
       let badgeText = autoResult.badgeText;
       let subNote = autoResult.subNote;
+      const isDifferentFromAuto =
+        isManual && (!autoResult.menu || displayMenu.date !== autoResult.menu.date);
 
-      if (isManual && (!autoResult.menu || displayMenu.date !== autoResult.menu.date)) {
+      if (isDifferentFromAuto) {
         const diff = diffDays(autoResult.todayKey, displayMenu.date);
         if (diff < 0) {
-          badgeText = '過去のメニュー';
-          subNote = `${Math.abs(diff)}日前`;
+          badgeText = `${Math.abs(diff)}日前`;
         } else if (diff === 0) {
-          badgeText = '本日のメニュー';
-          subNote = '選択中';
+          badgeText = '本日';
         } else if (diff === 1) {
-          badgeText = '明日のメニュー';
-          subNote = '選択中';
+          badgeText = '明日';
         } else {
-          badgeText = '今後のメニュー';
-          subNote = `${diff}日後`;
+          badgeText = `${diff}日後`;
         }
+        subNote = '';
       }
+
+      const rightControlHtml = isDifferentFromAuto
+        ? '<button type="button" class="hero-back-btn" id="hero-back-btn">戻る</button>'
+        : subNote
+        ? `<span class="hero-sub-note">${subNote}</span>`
+        : '';
 
       els.heroCard.className = `hero-card ${cat.theme}`;
       els.heroCard.innerHTML = `
         <div class="hero-header">
           <div class="hero-kicker-row">
             <span class="status-badge">${badgeText}</span>
-            ${subNote ? `<span class="hero-sub-note">${subNote}</span>` : ''}
+            ${rightControlHtml}
           </div>
           <h2 class="hero-date">
             ${month}月${day}日<span class="hero-weekday">（${weekday}）</span>
@@ -180,10 +184,6 @@
       els.prevMenuBtn.disabled = currentIndex <= 0;
       els.nextMenuBtn.disabled = currentIndex >= MENU_DATA.length - 1;
     }
-
-    const showAutoReturn =
-      isManual && (!autoResult.menu || displayMenu.date !== autoResult.menu.date);
-    els.autoMenuBtn.hidden = !showAutoReturn;
   }
 
   function renderDayCell(menu, autoResult, selectedDate, showWeekdayAlways = false) {
@@ -325,7 +325,8 @@
   function bindEvents() {
     els.prevMenuBtn.addEventListener('click', () => stepMenu(-1));
     els.nextMenuBtn.addEventListener('click', () => stepMenu(1));
-    els.autoMenuBtn.addEventListener('click', () => {
+    els.heroCard.addEventListener('click', (e) => {
+      if (!e.target.closest('#hero-back-btn')) return;
       state.manualDate = null;
       renderAll();
     });
