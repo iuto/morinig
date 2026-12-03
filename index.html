@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>100円朝食メニュー｜2026年12月</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ヘッダー -->
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand">
+          <span class="brand-badge">¥100</span>
+          <div class="brand-text">
+            <h1>100円朝食</h1>
+            <p class="brand-period" id="period-label">2026年12月</p>
+          </div>
+        </div>
+        <div class="header-meta">
+          <div class="clock-pill" id="clock-display" aria-live="polite">
+            --/-- (--) --:--
+          </div>
+          <button
+            type="button"
+            class="sim-toggle-btn"
+            id="sim-toggle-btn"
+            aria-expanded="false"
+            aria-controls="sim-panel"
+            title="日時を変更して表示切り替えをテスト"
+          >
+            🕒 日時テスト
+          </button>
+        </div>
+      </div>
+
+      <!-- 日時シミュレーター（折りたたみ式） -->
+      <section class="sim-panel" id="sim-panel" hidden>
+        <div class="sim-panel-inner">
+          <div class="sim-header">
+            <strong>表示切り替えテスト</strong>
+            <span class="sim-hint">9:00前＝当日 ／ 9:00以降・休日＝次の提供日</span>
+          </div>
+          <div class="sim-controls">
+            <input type="datetime-local" id="sim-datetime" class="sim-input" />
+            <div class="sim-presets">
+              <button type="button" class="preset-btn" data-preset="2026-12-03T08:30">12/3 8:30 (9時前)</button>
+              <button type="button" class="preset-btn" data-preset="2026-12-03T09:05">12/3 9:05 (9時以降)</button>
+              <button type="button" class="preset-btn" data-preset="2026-12-04T09:30">12/4 金 9:30 (週末挟む)</button>
+              <button type="button" class="preset-btn" data-preset="2026-12-05T08:00">12/5 土 8:00 (休日)</button>
+              <button type="button" class="preset-btn" data-preset="2026-12-23T09:10">12/23 9:10 (提供終了)</button>
+              <button type="button" class="preset-btn preset-reset" id="sim-reset-btn">現在時刻に戻す</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <main class="main-content">
+      <!-- メインの注目メニュー（自動判定 or 選択中） -->
+      <section class="hero-section" aria-label="注目メニュー">
+        <div id="hero-card" class="hero-card">
+          <!-- JSで描画 -->
+        </div>
+
+        <nav class="hero-nav" aria-label="メニュー日付移動">
+          <button type="button" class="nav-btn" id="prev-menu-btn">
+            <span aria-hidden="true">←</span> 前の提供日
+          </button>
+          <button type="button" class="nav-btn nav-btn-auto" id="auto-menu-btn" hidden>
+            自動表示に戻る
+          </button>
+          <button type="button" class="nav-btn" id="next-menu-btn">
+            次の提供日 <span aria-hidden="true">→</span>
+          </button>
+        </nav>
+
+        <p class="rule-note">
+          <span class="rule-dot" aria-hidden="true"></span>
+          毎日 <strong>9:00</strong> を過ぎると自動的に翌営業日のメニューに切り替わります（土日・休業日は自動でスキップ）
+        </p>
+      </section>
+
+      <!-- 月間メニュー一覧 -->
+      <section class="schedule-section" aria-label="12月のメニュー一覧">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">12月のスケジュール</h2>
+            <p class="section-subtitle">カードをタップすると上に大きく表示されます</p>
+          </div>
+          <div class="filter-bar" id="filter-bar" role="tablist" aria-label="ジャンル絞り込み">
+            <button type="button" class="filter-chip is-active" data-filter="all" role="tab" aria-selected="true">
+              すべて
+            </button>
+            <button type="button" class="filter-chip" data-filter="japanese" role="tab" aria-selected="false">
+              🍚 和食定食
+            </button>
+            <button type="button" class="filter-chip" data-filter="noodle" role="tab" aria-selected="false">
+              🍜 麺セット
+            </button>
+            <button type="button" class="filter-chip" data-filter="curry" role="tab" aria-selected="false">
+              🍛 カレー
+            </button>
+            <button type="button" class="filter-chip" data-filter="bread" role="tab" aria-selected="false">
+              🥐 パン
+            </button>
+          </div>
+        </div>
+
+        <div class="schedule-grid" id="schedule-grid">
+          <!-- JSで描画 -->
+        </div>
+      </section>
+    </main>
+
+    <!-- フッター -->
+    <footer class="site-footer">
+      <p class="footer-notice" id="footer-notice"></p>
+      <p class="footer-sub">提供日：2026年12月1日（火）〜 12月23日（水）の平日（土日・12/24以降はお休み）</p>
+    </footer>
+  </div>
+
+  <script src="menus.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
