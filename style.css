@@ -61,10 +61,10 @@ body {
 .app-shell {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 12px 18px 14px;
+  padding: 24px 28px 28px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 18px;
 }
 
 /* ヘッダー */
@@ -123,9 +123,7 @@ body {
 .main-layout {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  flex: 1;
-  min-height: 0;
+  gap: 20px;
 }
 
 /* ヒーローカード（横長2カラムで縦幅をコンパクトに） */
@@ -297,27 +295,22 @@ body {
   padding: 7px 14px;
 }
 
-/* カレンダー（残り高さを4週で均等分割） */
+/* カレンダー（コンパクトな高さで余白を確保） */
 .calendar-section {
-  flex: 1;
-  min-height: 0;
   display: flex;
   flex-direction: column;
 }
 
 .calendar-container {
-  flex: 1;
-  min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 .weekday-header {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: 8px;
-  flex-shrink: 0;
+  gap: 10px;
 }
 
 .weekday-cell {
@@ -331,18 +324,15 @@ body {
 }
 
 .weeks-grid {
-  flex: 1;
-  min-height: 0;
-  display: grid;
-  grid-template-rows: repeat(4, minmax(0, 1fr));
-  gap: 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
 }
 
 .week-row {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: 8px;
-  min-height: 0;
+  gap: 10px;
 }
 
 .week-label-mobile {
@@ -355,11 +345,10 @@ body {
   border: 1.5px solid var(--border);
   border-top: 3.5px solid var(--accent);
   border-radius: 10px;
-  padding: 7px 10px 6px;
+  padding: 7px 10px 8px;
   display: flex;
   flex-direction: column;
   gap: 4px;
-  min-height: 0;
 }
 
 .cal-cell.is-target {
@@ -450,11 +439,23 @@ body {
   flex-shrink: 0;
 }
 
-/* PC画面（高さが十分ある場合）は100dvhで完全ノンスクロール */
-@media (min-width: 761px) and (min-height: 700px) {
+/* 高さが低めのPC画面でも1画面に収まるように微調整 */
+@media (min-width: 761px) and (max-height: 820px) {
   .app-shell {
-    height: 100dvh;
-    overflow: hidden;
+    padding: 16px 24px 18px;
+    gap: 12px;
+  }
+
+  .main-layout {
+    gap: 14px;
+  }
+
+  .weeks-grid {
+    gap: 7px;
+  }
+
+  .cal-cell {
+    padding: 6px 9px 7px;
   }
 }
 
