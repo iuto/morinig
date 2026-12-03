@@ -178,9 +178,6 @@
             )
             .join('')}
         </ul>
-        <div class="hero-cal-row">
-          <span class="calorie-text">${displayMenu.calories}</span>
-        </div>
       </div>
     `;
   }
@@ -213,9 +210,6 @@
         <ul class="cal-dishes">
           ${menu.items.map((item) => `<li>${item}</li>`).join('')}
         </ul>
-        <div class="cal-foot">
-          <span>${menu.calories}</span>
-        </div>
       </div>
     `;
   }

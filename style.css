@@ -243,11 +243,10 @@ body {
 }
 
 .hero-right {
-  padding: 14px 20px 12px;
+  padding: 14px 20px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 8px;
+  justify-content: center;
 }
 
 .menu-list {
@@ -276,18 +275,6 @@ body {
   height: 7px;
   border-radius: 50%;
   background: var(--accent);
-}
-
-.hero-cal-row {
-  display: flex;
-  justify-content: flex-end;
-}
-
-.calorie-text {
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--text-sub);
-  font-variant-numeric: tabular-nums;
 }
 
 .closed-state {
@@ -461,17 +448,6 @@ body {
   color: var(--accent);
   font-weight: 900;
   flex-shrink: 0;
-}
-
-.cal-foot {
-  margin-top: auto;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  font-size: 0.68rem;
-  font-weight: 700;
-  color: var(--text-muted);
-  line-height: 1;
 }
 
 /* PC画面（高さが十分ある場合）は100dvhで完全ノンスクロール */
