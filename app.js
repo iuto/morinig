@@ -152,8 +152,8 @@
           <ul class="menu-list">
             ${displayMenu.items
               .map(
-                (item, idx) => `
-                <li class="menu-list-item ${idx === 0 ? 'is-main' : ''}">
+                (item) => `
+                <li class="menu-list-item">
                   <span class="menu-dot" aria-hidden="true"></span>
                   <span>${item}</span>
                 </li>
@@ -206,8 +206,6 @@
         ? '次回'
         : '';
 
-    const [mainDish, ...subDishes] = menu.items;
-
     return `
       <button type="button" class="${classes.join(' ')}" data-date="${menu.date}">
         <div class="cal-top">
@@ -216,8 +214,9 @@
           </span>
           ${autoBadge ? `<span class="cal-badge">${autoBadge}</span>` : ''}
         </div>
-        <div class="cal-main-dish">${mainDish}</div>
-        <div class="cal-sub-dishes">${subDishes.join('・')}</div>
+        <ul class="cal-dishes">
+          ${menu.items.map((item) => `<li>${item}</li>`).join('')}
+        </ul>
         <div class="cal-foot">
           <span>${cat.emoji} ${cat.label}</span>
           <span>${menu.calories}</span>
